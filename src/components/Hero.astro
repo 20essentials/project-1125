@@ -20,7 +20,6 @@ const arrayOfImages = Array.from({ length: 12 }, (_, i) =>
   });
 
   let wavePhase = 0;
-
   gsap.ticker.add(() => {
     wavePhase += waveSpeed;
     gsap.utils.toArray(classNameImages).forEach((el, i) => {
