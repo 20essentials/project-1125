@@ -1,0 +1,80 @@
+---
+import { baseUrl } from '@/utils/functions';
+
+const arrayOfImages = Array.from({ length: 12 }, (_, i) =>
+  baseUrl(`/assets/wallpaper-${i + 1}.jpg`)
+);
+---
+
+<script>
+  import gsap from 'gsap';
+  const totalImages = 12;
+  const classNameImages = '.wallpaper-image';
+  const maxAmplitude = 4; // vmax, altura onda
+  const waveLength = 3; // cuántos elementos para un ciclo completo
+  const waveSpeed = 0.1; // velocidad animación
+
+  gsap.set(classNameImages, {
+    x: i => `${i * 7.2}vmax`,
+    zIndex: i => `${totalImages - i}`
+  });
+
+  let wavePhase = 0;
+
+  gsap.ticker.add(() => {
+    wavePhase += waveSpeed;
+    gsap.utils.toArray(classNameImages).forEach((el, i) => {
+      const currentElement = el as HTMLElement;
+      const y = Math.sin(i / waveLength + wavePhase) * maxAmplitude;
+      gsap.set(currentElement, {
+        y: `${y}vmax` 
+      });
+    });
+  });
+</script>
+
+<section class='am-container'>
+  <aside class='row-of-images'>
+    {
+      arrayOfImages.map((image, index) => (
+        <img
+          src={image}
+          alt={`Wallpaper ${index + 1}`}
+          class='wallpaper-image'
+          loading='lazy'
+        />
+      ))
+    }
+  </aside>
+</section>
+
+<style>
+  .am-container {
+    background: linear-gradient(
+      to right,
+      #ffe000,
+      #799f0c
+    ); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+    place-content: center;
+
+    .row-of-images {
+      width: 90%;
+      display: flex;
+      height: 18vmax;
+      position: relative;
+      margin-inline: auto;
+      transform-style: preserve-3d;
+      perspective: 10000px;
+
+      img {
+        object-fit: cover;
+        width: 12vmax;
+        position: absolute;
+        height: 18vmax;
+      }
+    }
+  }
+</style>
